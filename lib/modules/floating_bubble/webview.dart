@@ -1,7 +1,7 @@
 part of 'floating_bubble.dart';
 
 /// Temporary: emit H5 bridge logs in release. Set to false before shipping.
-const _kBubbleBridgeLog = true;
+const _kBubbleBridgeLog = false;
 
 void _bubbleBridgeLog(String message) {
   if (_kBubbleBridgeLog) debugPrint('[bubble-bridge] $message');
