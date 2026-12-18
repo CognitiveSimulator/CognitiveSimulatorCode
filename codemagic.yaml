@@ -6,6 +6,8 @@ workflows:
     integrations:
       app_store_connect: codemagic161
     environment:
+      groups:
+        - app_store_signing
       vars:
         BUNDLE_ID: "com.cognitivesimulator.app"
         APP_STORE_APPLE_ID: 6848992152
@@ -23,9 +25,11 @@ workflows:
         script: if [ -f ios/Podfile ]; then (cd ios && pod install); fi
       - name: Initialize keychain and fetch or create iOS signing files
         script: |
+          set -euo pipefail
           keychain initialize
           app-store-connect fetch-signing-files "$BUNDLE_ID" \
             --type IOS_APP_STORE \
+            --certificate-key=@env:CERTIFICATE_PRIVATE_KEY \
             --create
           keychain add-certificates
           xcode-project use-profiles
