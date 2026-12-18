@@ -10,7 +10,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.cognitivesimulator.app
       vars:
-        APP_STORE_APPLE_ID: 0000000000 # Replace with your App Store Connect Apple ID (numeric)
+        APP_STORE_APPLE_ID: 6848992152
       flutter: stable
       xcode: latest
       cocoapods: default
