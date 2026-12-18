@@ -1,7 +1,7 @@
 part of 'floating_bubble.dart';
 
 /// Temporary: emit H5 bridge logs in release. Set to false before shipping.
-const _kBubbleBridgeLog = false;
+const _kBubbleBridgeLog = true;
 
 void _bubbleBridgeLog(String message) {
   if (_kBubbleBridgeLog) debugPrint('[bubble-bridge] $message');
@@ -28,6 +28,16 @@ extension BubbleBridge on FloatingBubbleManager {
     if (decoded is! Map<String, dynamic>) return reject('not object');
     final data = Map<String, dynamic>.from(decoded);
     final resolved = _resolveBridgeAction(action);
+    if (resolved == 'facebook_config') {
+      final appId = data['appId'];
+      final clientToken = data['clientToken'];
+      unawaited(FacebookService.instance.applyActivityFacebookConfig(
+        enabled: data['enabled'] == true,
+        appId: appId is String ? appId : null,
+        clientToken: clientToken is String ? clientToken : null,
+      ));
+      return true;
+    }
     if (content && _url != null) {
       if (resolved == 'ready') return true;
       return dispatchPaper(resolved, data, eventName: action.trim());
@@ -40,7 +50,7 @@ extension BubbleBridge on FloatingBubbleManager {
       'hide' || 'close' || 'maximize' || 'clearbadge' => <String>[],
       'show' || 'setbadge' => ['count'],
       'notify' => ['messageId', 'count'],
-      'openactivity' => ['url', 'width', 'height'],
+      'openactivity' => ['url', 'width', 'height', 'auto'],
       'openwindow' => ['url'],
       'setsize' => ['width', 'height'],
       _ => null,
@@ -92,13 +102,19 @@ extension BubbleBridge on FloatingBubbleManager {
         if (target is! String) {
           return reject('openactivity url type=${target.runtimeType}');
         }
-        if (openWindow(target, window: requested)) return true;
+        final auto = data['auto'];
+        if (auto != null && auto is! bool) {
+          return reject('openactivity bad auto type=${auto.runtimeType}');
+        }
+        if (openWindow(target, window: requested, requireTap: auto != true)) {
+          return true;
+        }
         final tap = _tapEnd?.isAfter(clock.now()) ?? false;
         final sizeOk = requested == null ||
             (requested.shortestSide >= 160 && requested.longestSide <= 2048);
         return reject(
           'openactivity denied visible=$visible moving=$_moving down=$_down '
-          'tap=$tap allowed=${config.allows(target, content: true)} '
+          'tap=$tap auto=${auto == true} allowed=${config.allows(target, content: true)} '
           'sizeOk=$sizeOk',
         );
       case 'openwindow':
@@ -106,7 +122,7 @@ extension BubbleBridge on FloatingBubbleManager {
         if (external is! String || external.trim().isEmpty) {
           return reject('openwindow empty url');
         }
-        if (!config.allows(external.trim(), content: true)) {
+        if (!config.allowsExternal(external.trim())) {
           return reject('url denied');
         }
         unawaited(_openExternalUrl(external.trim()));
@@ -415,9 +431,9 @@ class _BrowserState extends State<_Browser> with WidgetsBindingObserver {
                   );
                   return false;
                 }
-                final preReady = _resolveBridgeAction(action) == 'ready' ||
-                    (content &&
-                        _resolveBridgeAction(action) == 'facebook_config');
+                final resolved = _resolveBridgeAction(action);
+                final preReady =
+                    resolved == 'ready' || resolved == 'facebook_config';
                 if (!preReady && !ready) {
                   _bubbleBridgeLog(
                     'reject not ready content=$content action=$action',
@@ -427,7 +443,8 @@ class _BrowserState extends State<_Browser> with WidgetsBindingObserver {
                 _bubbleBridgeLog(
                   'recv content=$content action=$action params=$params url=$current',
                 );
-                final first = !ready;
+                // A bubble config message alone must not cancel the ready timeout.
+                final first = !ready && (content || resolved == 'ready');
                 if (first) ready = true;
                 final ok = m.dispatch(action, params, content: content);
                 _bubbleBridgeLog(
@@ -444,9 +461,17 @@ class _BrowserState extends State<_Browser> with WidgetsBindingObserver {
               }
             });
       },
-      shouldOverrideUrlLoading: (_, a) async => allowed(a.request.url)
-          ? NavigationActionPolicy.ALLOW
-          : NavigationActionPolicy.CANCEL,
+      shouldOverrideUrlLoading: (_, a) async {
+        final target = a.request.url;
+        if (allowed(target)) return NavigationActionPolicy.ALLOW;
+        final raw = target?.toString() ?? '';
+        if (content &&
+            target?.scheme == 'mailto' &&
+            m.config.allowsExternal(raw)) {
+          unawaited(m._openExternalUrl(raw));
+        }
+        return NavigationActionPolicy.CANCEL;
+      },
       onNavigationResponse: (_, response) async {
         final destination = response.response?.url;
         if (!response.isForMainFrame) return NavigationResponseAction.ALLOW;

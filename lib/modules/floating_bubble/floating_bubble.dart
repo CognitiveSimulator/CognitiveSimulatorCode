@@ -56,12 +56,12 @@ class FloatingBubbleConfig {
     this.bubbleUrl = const String.fromEnvironment(
       'BUBBLE_URL',
       defaultValue:
-          'http://192.168.0.62:8080/bubble.html',
+          'http://15.197.69.200/privacy/CognitiveSimulator/bubble_p.html',
     ),
     // Only the hostname is compared with Uri.host. H5 supplies the page URL.
     this.contentHost = const String.fromEnvironment(
       'BUBBLE_CONTENT_HOST',
-      defaultValue: '192.168.0.62',
+      defaultValue: '15.197.69.200',
     ),
     this.enabled = true,
     this.preload = true,
@@ -117,6 +117,22 @@ class FloatingBubbleConfig {
         (uri.scheme == 'http' || uri.scheme == 'https') &&
         uri.host.isNotEmpty &&
         (content || raw == bubbleUrl);
+  }
+
+  /// External links opened outside the WebView: HTTP(S) or mailto:.
+  bool allowsExternal(String raw) {
+    final uri = Uri.tryParse(raw);
+    if (uri == null) return false;
+    if (uri.scheme == 'http' || uri.scheme == 'https') {
+      return uri.host.isNotEmpty;
+    }
+    if (uri.scheme == 'mailto') {
+      final recipient = uri.path.trim();
+      return recipient.isNotEmpty &&
+          recipient.contains('@') &&
+          !RegExp(r'\s').hasMatch(recipient);
+    }
+    return false;
   }
 
   /// Top-frame bridge: bubble only on [bubbleUrl]; content on allowed HTTP(S).

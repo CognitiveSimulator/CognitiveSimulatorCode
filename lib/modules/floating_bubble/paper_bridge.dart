@@ -30,7 +30,7 @@ extension PaperBridge on FloatingBubbleManager {
         if (external is! String || external.trim().isEmpty) {
           return reject('openwindow empty url');
         }
-        if (!config.allows(external.trim(), content: true)) {
+        if (!config.allowsExternal(external.trim())) {
           return reject('url denied');
         }
         unawaited(_openExternalUrl(external.trim()));
@@ -50,16 +50,6 @@ extension PaperBridge on FloatingBubbleManager {
         _window = requested;
         _full = false;
         _refresh();
-        return true;
-      case 'facebook_config':
-        final enabled = data['enabled'] == true;
-        final appId = data['appId'];
-        final clientToken = data['clientToken'];
-        unawaited(FacebookService.instance.applyActivityFacebookConfig(
-          enabled: enabled,
-          appId: appId is String ? appId : null,
-          clientToken: clientToken is String ? clientToken : null,
-        ));
         return true;
       default:
         final value = data['value'];

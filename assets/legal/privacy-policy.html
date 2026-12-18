@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cognitive Simulator — Privacy Policy</title>
+  <meta name="description" content="Official Privacy Policy for Cognitive Simulator (com.cognitivesimulator.app)." />
+  <style>
+    :root {
+      --bg-outer: #020c13;
+      --bg: #051a23;
+      --bg-2: #082a36;
+      --card: #0c3140;
+      --panel-grad: linear-gradient(145deg, #07535e 0%, #003743 55%, #002731 100%);
+      --line: #2b5361;
+      --gold-line: #816841;
+      --tx: #fff6e6;
+      --mut: #bbd0d3;
+      --mut-2: #91aeb5;
+      --gold: #ffd77d;
+      --gold-2: #ffeac0;
+      --teal: #75eee3;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 14px 34px rgba(2, 12, 19, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(117, 238, 227, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(255, 215, 125, 0.11), transparent 38%),
+        linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 52%, var(--bg-outer) 100%);
+      color: var(--tx);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 26px 16px 48px;
+    }
+
+    .hero {
+      padding: 24px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--panel-grad);
+      border: 1.5px solid var(--gold-line);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 234, 192, 0.16);
+      margin-bottom: 18px;
+      overflow-wrap: break-word;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+
+    .brand > div {
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #11727a 0%, #064654 55%, #002b38 100%);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 4px 0 #001c24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-badge svg {
+      width: 28px;
+      height: 28px;
+      color: var(--teal);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.2;
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      color: var(--mut);
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(0, 39, 49, 0.78);
+      border: 1px solid rgba(117, 238, 227, 0.3);
+      font-size: 12px;
+      color: var(--mut);
+    }
+
+    .pill code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--teal);
+      font-size: 11.5px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid rgba(133, 205, 220, 0.45);
+      background: linear-gradient(180deg, #124354 0%, #092c38 100%);
+      color: var(--tx);
+      box-shadow: 0 4px 0 #03151c;
+      transition: transform 0.12s ease, filter 0.16s ease;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #ffcf66 0%, #e59a16 100%);
+      border-color: var(--gold-2);
+      color: #06212b;
+      box-shadow: 0 4px 0 #6e4504;
+    }
+
+    .card {
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(12, 49, 64, 0.94) 0%, rgba(8, 34, 45, 0.96) 100%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      overflow-wrap: break-word;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold-2);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .card h2::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--teal) 0%, var(--gold) 100%);
+      flex-shrink: 0;
+    }
+
+    .card p, .card li {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--mut);
+    }
+
+    .card p:last-child, .card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .card ul {
+      margin: 8px 0 10px;
+      padding-left: 20px;
+    }
+
+    .card strong {
+      color: var(--tx);
+    }
+
+    .card em {
+      color: var(--gold-2);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .card a, .footer a {
+      color: var(--teal);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .card a:hover, .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .note {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(117, 238, 227, 0.08);
+      border: 1px solid rgba(117, 238, 227, 0.35);
+      font-size: 13.5px;
+      color: var(--mut);
+    }
+
+    .contact-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(0, 39, 49, 0.72);
+      border: 1px solid rgba(117, 238, 227, 0.35);
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--tx);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-box div {
+      margin-bottom: 4px;
+    }
+
+    .contact-box a {
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+
+    .contact-box div:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 14px 8px 0;
+      font-size: 12.5px;
+      color: var(--mut-2);
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 440px) {
+      .container {
+        padding: 16px 12px 36px;
+      }
+      .hero, .card {
+        padding: 16px 14px;
+      }
+      .contact-box {
+        padding: 12px 13px;
+      }
+      .actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Privacy Policy</h1>
+          <p class="brand-sub">Cognitive Simulator Official Privacy Notice</p>
+        </div>
+      </div>
+
+      <p style="margin: 0; font-size: 14px; color: var(--tx);">
+        This Privacy Policy explains how <strong>Cognitive Simulator</strong> (<code>com.cognitivesimulator.app</code>) handles data across the iOS application (iPhone and iPad), in-app WebView components, and related support pages.
+      </p>
+
+      <div class="meta-pills">
+        <span class="pill">App: <code>Cognitive Simulator</code></span>
+        <span class="pill">Bundle ID: <code>com.cognitivesimulator.app</code></span>
+        <span class="pill">Platform: <code>iOS &amp; iPadOS</code></span>
+        <span class="pill">Last Updated: <code>December 18, 2026</code></span>
+      </div>
+
+      <div class="actions">
+        <a href="https://CognitiveSimulator.github.io/CognitiveSimulator/support.html" class="btn btn-primary">Technical Support</a>
+        <a href="mailto:support@cognitivesimulator.com?subject=Cognitive%20Simulator%20Privacy%20Inquiry" class="btn">Contact Support</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Account-Free Play &amp; Local Device Storage</h2>
+      <p>
+        Cognitive Simulator does not require account registration or sign-in, and we do not collect personally identifiable information such as your name, phone number, or physical address. You can play all 11 cognitive assessments without an account or an ad, while each of the 5 skill games offers an optional separate unlock flow.
+      </p>
+      <p>The following gameplay data is stored locally on your device only and is not uploaded to our servers:</p>
+      <ul>
+        <li><strong>Assessment &amp; Skill Records:</strong> Up to the last 20 completed runs per game mode, personal bests, and your locally computed 6-domain cognitive profile (an internal 0–100 index, not clinical population norms).</li>
+        <li><strong>Game State &amp; Unlocks:</strong> Skill-game unlock status, Coreball stage and speed progress, and Tap Clicker idle progress.</li>
+        <li><strong>App Preferences:</strong> Sound effects, haptic feedback, and reduce-motion settings.</li>
+      </ul>
+      <p>
+        <strong>Reset Scope:</strong> Using <em>Settings → Reset progress</em> deletes your local game records, cognitive profile history, app preferences, and skill-game unlocks. It does <strong>not</strong> reset the floating launcher’s saved screen dock position, in-app WebView cache or cookies, Google advertising privacy choices, or iOS system tracking permissions. Uninstalling the app removes app-level local data and WebView storage from your device.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Advertising &amp; Google UMP Consent</h2>
+      <p>
+        Rewarded ads for unlocking skill games are served through <strong>Google AdMob</strong>.
+      </p>
+      <ul>
+        <li><strong>Consent &amp; Non-Personalized Ads:</strong> Before requesting an ad, the app checks applicable advertising privacy consent through Google’s User Messaging Platform (UMP) and configures ad requests for <strong>non-personalized ads</strong>.</li>
+        <li><strong>Data Processed by Google:</strong> Even for non-personalized ads, Google’s SDKs may process IP addresses, approximate location, device identifiers, ad views and interactions, performance diagnostics, and crash logs for ad delivery, measurement, analytics, and fraud prevention.</li>
+        <li><strong>Managing Ad Choices:</strong> You can cancel before watching any rewarded ad. Where available in your region, open <em>Settings → Ad privacy options → Manage</em> in the app to review or update your consent choices.</li>
+      </ul>
+      <p>
+        Learn more about <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses data from partner apps</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. iOS App Tracking Transparency (ATT), SKAdNetwork &amp; Meta SDK</h2>
+      <ul>
+        <li><strong>iOS ATT Prompt &amp; IDFA:</strong> On iOS, Cognitive Simulator presents the system App Tracking Transparency (ATT) prompt. Access to the Identifier for Advertisers (IDFA) is enabled only if you explicitly grant permission. Declining tracking does <strong>not</strong> restrict access to assessments or core gameplay. You can change or revoke permission anytime in iOS via <em>Settings → Privacy &amp; Security → Tracking</em>.</li>
+        <li><strong>Apple SKAdNetwork:</strong> The iOS app includes Apple SKAdNetwork identifiers to support privacy-preserving ad attribution without identifying you personally.</li>
+        <li><strong>Meta (Facebook) SDK:</strong> Where enabled on iOS, the app may initialize the Meta SDK to record app activation, automatic app events, and in-app activity events triggered by in-app WebView pages for analytics and campaign measurement. Advertiser ID collection through the Meta SDK is strictly controlled by your iOS ATT choice. Learn more in the <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta Privacy Policy</a>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. In-App WebView, Floating Launcher &amp; Device Permissions</h2>
+      <ul>
+        <li><strong>In-App WebView &amp; External Links:</strong> Help, support, and policy pages may load inside an in-app WebView or open in your device’s external browser. The in-app WebView operates in standard (non-incognito) mode, so standard cookies and web cache may be stored locally on your device by loaded pages. External websites are governed by their own privacy policies.</li>
+        <li><strong>Floating Launcher Position:</strong> On iOS, the floating launcher saves its preferred screen dock position locally on your device so it stays where you placed it.</li>
+        <li><strong>Device Permissions:</strong> Cognitive Simulator does not request or access sensitive device hardware permissions such as camera, microphone, precise location, contacts, or photo library. Web permission requests inside the in-app WebView are denied by default.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Children’s Privacy</h2>
+      <p>
+        Cognitive Simulator does not knowingly collect personal information from children under the age of 13 (or the applicable minimum age in your jurisdiction). If you believe that a child has provided personal information to us inadvertently, please contact <a href="mailto:support@cognitivesimulator.com">support@cognitivesimulator.com</a> so we can review and address it promptly.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Data Retention &amp; Your Privacy Rights</h2>
+      <ul>
+        <li><strong>Retention:</strong> Local game records and preferences remain on your device until you use <em>Settings → Reset progress</em> or uninstall the app. Data processed by third-party SDKs (Google AdMob and Meta) is retained in accordance with their respective privacy policies.</li>
+        <li><strong>Your Rights:</strong> Depending on your jurisdiction (such as under GDPR or CCPA/CPRA), you may have the right to request access to, deletion of, or restriction of personal data processing, or to opt out of certain tracking. Because we do not maintain user accounts or store your game data on our own servers, you can exercise direct control via in-app reset, in-app ad privacy options, and iOS system tracking settings, or contact us by email for assistance.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>7. Non-Medical Disclaimer</h2>
+      <div class="note">
+        Cognitive Simulator is a collection of cognitive training exercises and casual skill games for personal practice and entertainment. It is <strong>not</strong> a medical device, does <strong>not</strong> provide medical or clinical diagnoses (including colour vision or neurological assessments), and is not a validated psychometric instrument.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>8. Changes &amp; Contact Us</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect changes in app features, SDKs, or legal requirements. Updates will be posted on this page with a revised “Last Updated” date.
+      </p>
+      <div class="contact-box">
+        <div><strong>App:</strong> Cognitive Simulator (<code>com.cognitivesimulator.app</code>)</div>
+        <div><strong>Email:</strong> <a href="mailto:support@cognitivesimulator.com">support@cognitivesimulator.com</a></div>
+        <div><strong>Support Page:</strong> <a href="https://CognitiveSimulator.github.io/CognitiveSimulator/support.html">https://CognitiveSimulator.github.io/CognitiveSimulator/support.html</a></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div style="margin-bottom: 6px;">
+        <a href="https://CognitiveSimulator.github.io/CognitiveSimulator/support.html">Technical Support</a> ·
+        <a href="mailto:support@cognitivesimulator.com">support@cognitivesimulator.com</a>
+      </div>
+      <div>&copy; <span id="year"></span> Cognitive Simulator · com.cognitivesimulator.app</div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+    document.addEventListener('click', function (event) {
+      var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+      if (!link) return;
+      var href = link.getAttribute('href') || '';
+      if (!/^(https?:|mailto:)/i.test(href)) return;
+      if (window.iosapp && typeof window.iosapp.postMessage === 'function') {
+        event.preventDefault();
+        window.iosapp.postMessage('openwindow', JSON.stringify({ url: link.href || href }));
+      }
+    });
+  </script>
+</body>
+</html>

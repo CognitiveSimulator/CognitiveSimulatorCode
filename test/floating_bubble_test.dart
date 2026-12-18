@@ -34,12 +34,17 @@ void main() {
     expect(sendContent('facebook_config', '{"enabled":false}'), isTrue);
     expect(sendContent('maximize'), isTrue);
     expect(sendContent('minimize'), isTrue);
-    expect(
-        sendContent('openwindow', '{"url":"https://example.com/privacy"}'),
+    expect(sendContent('openwindow', '{"url":"https://example.com/privacy"}'),
         isTrue);
+    expect(
+        sendContent('openwindow',
+            '{"url":"mailto:support@cognitivesimulator.com?subject=Support"}'),
+        isTrue);
+    expect(sendContent('openwindow', '{"url":"mailto:not-an-email"}'), isFalse);
     expect(sendContent('ActivityPageView', '{"value":2}'), isTrue);
     expect(sendContent('openwindow', '{"url":"javascript:alert(1)"}'), isFalse);
-    expect(sendContent('facebook_config', '{"enabled":true,"extra":1}'), isTrue);
+    expect(
+        sendContent('facebook_config', '{"enabled":true,"extra":1}'), isTrue);
     m.closeWindow();
   });
 
@@ -53,8 +58,7 @@ void main() {
         config.allowsBridge('http://15.197.252.203:8080/page', content: true),
         isTrue);
     expect(config.allowsBridge(config.bubbleUrl, content: false), isTrue);
-    expect(
-        config.allowsBridge('https://other.example.org/', content: false),
+    expect(config.allowsBridge('https://other.example.org/', content: false),
         isFalse);
     for (final allowed in [
       'http://15.197.252.203:8080/page#section',
@@ -78,6 +82,76 @@ void main() {
     expect(send('openactivity', '{"url":"$url"}'), isFalse);
     expect(send('OpenActivity', '{"url":"$url"}'), isFalse);
   });
+  test('only explicit auto opens without a tap after ready', () {
+    const auto = '{"url":"$url","auto":true}';
+    m.initialize(config);
+    expect(send('facebook_config', '{"enabled":false}'), isTrue);
+    expect(send('openactivity', auto), isFalse);
+    send('ready');
+    send('show');
+    expect(send('openactivity', '{"url":"$url","auto":false}'), isFalse);
+    expect(send('openactivity', '{"url":"$url","auto":"true"}'), isFalse);
+    expect(send('openactivity', '{"url":"file:///x","auto":true}'), isFalse);
+    expect(
+        send('openactivity',
+            '{"url":"$url","auto":true,"width":120,"height":300}'),
+        isFalse);
+    m.suspend();
+    expect(send('openactivity', auto), isFalse);
+    m.resume();
+    expect(send('openactivity', auto), isTrue);
+    expect(m.state, BubbleState.expanded);
+    expect(send('openactivity', auto), isFalse);
+    m.closeWindow();
+    expect(send('openactivity', '{"url":"$url"}'), isFalse);
+  });
+
+  testWidgets('auto open survives an app permission dialog', (t) async {
+    FloatingBubbleHost.testBrowser =
+        (content) => SizedBox(key: ValueKey(content));
+    await t.pumpWidget(MaterialApp(
+      home: FloatingBubbleHost(settings: config, child: const SizedBox()),
+    ));
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    send('ready');
+    send('show');
+    expect(send('openactivity', '{"url":"$url","auto":true}'), isTrue);
+    expect(m.state, BubbleState.suspended);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await t.pump();
+    expect(m.state, BubbleState.expanded);
+    expect(find.byKey(const ValueKey(true)), findsOneWidget);
+    m.closeWindow();
+    expect(m.visible, isTrue);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('minimized content window uses 80% of the viewport',
+      (t) async {
+    t.view.physicalSize = const Size(375, 812);
+    t.view.devicePixelRatio = 1.0;
+    addTearDown(t.view.reset);
+
+    FloatingBubbleHost.testBrowser =
+        (content) => SizedBox(key: ValueKey(content));
+    await t.pumpWidget(MaterialApp(
+      home: FloatingBubbleHost(settings: config, child: const SizedBox()),
+    ));
+    send('ready');
+    send('show');
+    expect(send('openactivity', '{"url":"$url","auto":true}'), isTrue);
+    await t.pump();
+    expect(m.dispatch('minimize', '{}', content: true), isTrue);
+    await t.pump();
+
+    final rendered = t.getSize(find.byKey(const ValueKey(true)));
+    expect(rendered.width, closeTo(375 * 0.8, 0.01));
+    expect(rendered.height, closeTo(812 * 0.8, 0.01));
+
+    m.closeWindow();
+    await t.pumpWidget(const SizedBox());
+  });
+
   test('safe bounds and body visibility across sizes', () {
     for (final size in [
       const Size(390, 844),

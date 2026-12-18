@@ -299,6 +299,7 @@ class SettingsSheet extends StatefulWidget {
   final ValueChanged<AppSettings> onChanged;
   final VoidCallback onReset;
   final VoidCallback? onAdPrivacy;
+  final VoidCallback? onPrivacyPolicy;
   final VoidCallback onClose;
 
   const SettingsSheet({
@@ -307,6 +308,7 @@ class SettingsSheet extends StatefulWidget {
     required this.onChanged,
     required this.onReset,
     this.onAdPrivacy,
+    this.onPrivacyPolicy,
     required this.onClose,
   });
 
@@ -377,6 +379,17 @@ class _SettingsSheetState extends State<SettingsSheet> {
                 onPressed: widget.onAdPrivacy,
               ),
             ),
+          if (widget.onPrivacyPolicy != null)
+            _infoRow(
+              title: 'Privacy policy',
+              subtitle: 'Read how data is handled',
+              trailing: NeonButton(
+                key: const Key('btn-privacy-policy'),
+                label: 'View',
+                small: true,
+                onPressed: widget.onPrivacyPolicy,
+              ),
+            ),
           _infoRow(
             title: _armed ? 'Tap again to confirm' : 'Reset progress',
             subtitle: 'Deletes all local records and saved game state',
@@ -389,7 +402,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
           ),
           const SizedBox(height: 8),
           const Text(
-            'Cognitive Simulator · Build 1.0 · Single player · Progress saved on this device.',
+            'Cognitive Simulator · Build 1.0.0 · Single player · Progress saved on this device.',
             style: AppTypography.note,
           ),
         ],

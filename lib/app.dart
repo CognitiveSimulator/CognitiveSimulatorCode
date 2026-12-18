@@ -18,6 +18,7 @@ import 'sheets/mode_and_ad_sheets.dart';
 import 'sheets/result_sheet.dart';
 import 'views/boot_view.dart';
 import 'views/lobby_view.dart';
+import 'views/privacy_policy_view.dart';
 import 'views/start_view.dart';
 import 'views/test_view.dart';
 
@@ -112,6 +113,7 @@ class _CognitiveSimulatorAppState extends State<CognitiveSimulatorApp>
 
   _AppView _view = _AppView.boot;
   _OverlayType _overlay = _OverlayType.none;
+  bool _showPrivacyPolicy = false;
 
   TestSpec? _activeTest;
   ModeSpec? _activeMode;
@@ -189,8 +191,14 @@ class _CognitiveSimulatorAppState extends State<CognitiveSimulatorApp>
     _disposeRuntime();
     setState(() {
       _overlay = _OverlayType.none;
+      _showPrivacyPolicy = false;
       _view = _AppView.lobby;
     });
+  }
+
+  void _openPrivacyPolicy() {
+    _feedback.play(Sfx.tap, _ctrl.state.settings);
+    setState(() => _showPrivacyPolicy = true);
   }
 
   void _openTestCard(TestSpec test) {
@@ -302,21 +310,30 @@ class _CognitiveSimulatorAppState extends State<CognitiveSimulatorApp>
       ),
       home: Scaffold(
         backgroundColor: AppColors.bgOuter,
-        body: AmbientBackdrop(
-          child: SafeArea(
-            child: _PortraitStage(
-              reduceMotion: _ctrl.state.settings.reduceMotion,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  _buildActiveView(),
-                  if (_overlay != _OverlayType.none) _buildOverlay(),
-                  if (_ctrl.toastMessage != null)
-                    _buildToast(_ctrl.toastMessage!),
-                ],
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            AmbientBackdrop(
+              child: SafeArea(
+                child: _PortraitStage(
+                  reduceMotion: _ctrl.state.settings.reduceMotion,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      _buildActiveView(),
+                      if (_overlay != _OverlayType.none) _buildOverlay(),
+                      if (_ctrl.toastMessage != null)
+                        _buildToast(_ctrl.toastMessage!),
+                    ],
+                  ),
+                ),
               ),
             ),
-          ),
+            if (_showPrivacyPolicy)
+              PrivacyPolicyView(
+                onClose: () => setState(() => _showPrivacyPolicy = false),
+              ),
+          ],
         ),
       ),
     );
@@ -430,6 +447,7 @@ class _CognitiveSimulatorAppState extends State<CognitiveSimulatorApp>
                     _ctrl.showToast('Privacy options unavailable');
                   }
                 },
+          onPrivacyPolicy: _openPrivacyPolicy,
           onChanged: (next) {
             if (next.sound) {
               _feedback.prepare(next);

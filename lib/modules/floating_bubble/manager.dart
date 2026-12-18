@@ -311,18 +311,19 @@ class FloatingBubbleManager {
     _sync();
   }
 
-  bool openWindow(String url, {Size? window}) {
-    if (!visible ||
-        _moving ||
-        _down ||
-        !(_tapEnd?.isAfter(clock.now()) ?? false) ||
-        !config.allows(url, content: true)) {
+  bool openWindow(String url, {Size? window, bool requireTap = true}) {
+    // An app permission dialog can temporarily suspend the bubble at startup.
+    final canOpen = requireTap
+        ? visible && (_tapEnd?.isAfter(clock.now()) ?? false)
+        : _active && _loaded && _url == null && !_pauses.contains('game');
+    if (!canOpen || _moving || _down || !config.allows(url, content: true)) {
       return false;
     }
     if (window != null &&
         !(window.shortestSide >= 160 && window.longestSide <= 2048)) {
       return false;
     }
+    if (!requireTap) _wanted = true;
     _tapEnd = null;
     _url = url;
     _window = window;
@@ -352,17 +353,14 @@ class FloatingBubbleManager {
   void _setContentMinimized() {
     if (_url == null) return;
     _full = false;
-    _window = const Size(400, 120);
+    _window = null;
     _refresh();
   }
 
   Future<void> _openExternalUrl(String url) async {
+    if (!config.allowsExternal(url)) return;
     final uri = Uri.tryParse(url);
-    if (uri == null ||
-        (uri.scheme != 'http' && uri.scheme != 'https') ||
-        uri.host.isEmpty) {
-      return;
-    }
+    if (uri == null) return;
     try {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } catch (error) {

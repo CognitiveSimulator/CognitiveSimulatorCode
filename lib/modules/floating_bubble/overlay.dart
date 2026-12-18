@@ -179,18 +179,31 @@ class _Content extends StatelessWidget {
   final FloatingBubbleManager m;
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (_, box) {
-        final size = m._full ? box.biggest : m._window ?? box.biggest * .8;
+        final size = m._full
+            ? box.biggest
+            : m._window == null
+                ? box.biggest * .8
+                : Size(
+                    min(m._window!.width, max(160.0, box.maxWidth - 24)),
+                    min(m._window!.height, max(120.0, box.maxHeight - 24)),
+                  );
+        final window = SizedBox(
+            width: size.width,
+            height: size.height,
+            child: Material(
+                color: const Color(0xFF051A23),
+                child: FloatingBubbleHost.testBrowser?.call(true) ??
+                    _Browser(m, true)));
         return Stack(children: [
           ModalBarrier(
               dismissible: false,
               color: m._full ? Colors.black : Colors.black54),
           Center(
-              child: SizedBox(
-                  width: size.width,
-                  height: size.height,
-                  child: Material(
-                      child: FloatingBubbleHost.testBrowser?.call(true) ??
-                          _Browser(m, true)))),
+              child: m._full
+                  ? window
+                  : ClipRRect(
+                      borderRadius: BorderRadius.circular(18),
+                      child: window)),
         ]);
       });
 }
