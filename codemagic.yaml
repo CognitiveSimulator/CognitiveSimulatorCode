@@ -6,10 +6,8 @@ workflows:
     integrations:
       app_store_connect: codemagic161
     environment:
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.cognitivesimulator.app
       vars:
+        BUNDLE_ID: "com.cognitivesimulator.app"
         APP_STORE_APPLE_ID: 6848992152
       flutter: stable
       xcode: latest
@@ -23,8 +21,14 @@ workflows:
           flutter test
       - name: Install CocoaPods dependencies if present
         script: if [ -f ios/Podfile ]; then (cd ios && pod install); fi
-      - name: Apply Xcode code signing settings
-        script: xcode-project use-profiles
+      - name: Initialize keychain and fetch or create iOS signing files
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+          keychain add-certificates
+          xcode-project use-profiles
       - name: Build signed IPA for App Store
         script: |
           bash scripts/build_ios.sh ipa --release \
