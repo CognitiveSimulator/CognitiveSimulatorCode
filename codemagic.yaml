@@ -1,0 +1,44 @@
+workflows:
+  ios-appstore-release:
+    name: Cognitive Simulator iOS Release
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: codemagic_asc_key
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.cognitivesimulator.app
+      vars:
+        APP_STORE_APPLE_ID: 0000000000 # Replace with your App Store Connect Apple ID (numeric)
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Run static analysis and tests
+        script: |
+          flutter analyze
+          flutter test
+      - name: Install CocoaPods dependencies if present
+        script: if [ -f ios/Podfile ]; then (cd ios && pod install); fi
+      - name: Apply Xcode code signing settings
+        script: xcode-project use-profiles
+      - name: Build signed IPA for App Store
+        script: |
+          bash scripts/build_ios.sh ipa --release \
+            --build-name=1.0.0 \
+            --build-number=$(($(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0) + 1)) \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - flutter_drive.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        beta_groups:
+          - Internal Testers
+        submit_to_app_store: false

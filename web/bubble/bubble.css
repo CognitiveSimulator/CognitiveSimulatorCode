@@ -1,0 +1,7 @@
+html,body { margin:0; height:100%; background:transparent; overflow:hidden; pointer-events:none }
+body { display:grid; place-items:center }
+#bubble { position:relative; width:60px; aspect-ratio:1; border-radius:50%; background:linear-gradient(145deg,#26dfed,#3151d8 75%); box-shadow:inset 0 1px 3px #ffffffaa,0 3px 6px #09236644; transition:opacity .2s }
+#badge { position:absolute; right:-2px; top:0; min-width:12px; padding:0 3px; border:2px solid white; border-radius:12px; background:#dc173e; color:white; font:bold 11px/18px system-ui; text-align:center }
+.jump { animation:jump .85s ease-in-out infinite }
+@keyframes jump { 50% {transform:translateY(-5px)} }
+@media(prefers-reduced-motion:reduce){ .jump {animation:none} }

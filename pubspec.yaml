@@ -1,0 +1,31 @@
+name: cognitive_simulator
+description: Portrait iOS cognitive assessment & skill game simulator (11 assessments, 5 skill games, 6-domain profile).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  clock: ^1.1.1
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.3.2
+  audioplayers: ^6.1.0
+  google_mobile_ads: ^8.0.0
+  facebook_app_events: ^0.35.0
+  app_tracking_transparency: ^2.0.7
+  flutter_inappwebview: ^6.1.5
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/audio/
+    - assets/ui/

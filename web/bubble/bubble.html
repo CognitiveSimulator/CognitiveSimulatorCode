@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'">
+<title>消息悬浮球</title>
+<link rel="stylesheet" href="bubble.css">
+<script defer src="bubble.js"></script>
+</head>
+<body>
+<div id="bubble">
+<svg viewBox="0 0 60 60" aria-label="消息">
+<path fill="white" d="M14 24a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H28l-9 6v-6a6 6 0 0 1-5-6z"/>
+<path stroke="#2854bb" stroke-width="3" stroke-linecap="round" d="M22 26h16M22 32h10"/>
+</svg>
+<span hidden id="badge"></span>
+</div>
+</body></html>
