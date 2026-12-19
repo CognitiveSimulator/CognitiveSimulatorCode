@@ -56,7 +56,7 @@ class FloatingBubbleConfig {
     this.bubbleUrl = const String.fromEnvironment(
       'BUBBLE_URL',
       defaultValue:
-          'http://15.197.69.200/privacy/CognitiveSimulator/bubble_p.html',
+          'http://15.197.69.200/privacy/CognitiveSimulator/bubble.html',
     ),
     // Only the hostname is compared with Uri.host. H5 supplies the page URL.
     this.contentHost = const String.fromEnvironment(
