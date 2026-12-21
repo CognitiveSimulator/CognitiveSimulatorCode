@@ -97,6 +97,7 @@ class CognitiveSimulatorApp extends StatefulWidget {
 class _CognitiveSimulatorAppState extends State<CognitiveSimulatorApp>
     with WidgetsBindingObserver {
   late final AppController _ctrl;
+  late final Future<void> _initFuture;
   late final RewardedAdService _ads;
   bool _showPrivacyOptions = false;
 
@@ -112,6 +113,7 @@ class _CognitiveSimulatorAppState extends State<CognitiveSimulatorApp>
   late final bool _ownsFeedback;
 
   _AppView _view = _AppView.boot;
+  bool _fadeFromBoot = false;
   _OverlayType _overlay = _OverlayType.none;
   bool _showPrivacyPolicy = false;
 
@@ -140,7 +142,7 @@ class _CognitiveSimulatorAppState extends State<CognitiveSimulatorApp>
     if (widget.skipBoot) {
       _view = _ctrl.state.profileSet ? _AppView.lobby : _AppView.start;
     }
-    _ctrl.init().then((_) {
+    _initFuture = _ctrl.init().then((_) {
       if (mounted) _feedback.prepare(_ctrl.state.settings);
     });
     // After the first frame. requestTracking waits until resumed, then
@@ -339,33 +341,51 @@ class _CognitiveSimulatorAppState extends State<CognitiveSimulatorApp>
     );
   }
 
+  Widget _wrapBootEntry(Widget child) {
+    if (!_fadeFromBoot) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.0, end: 1.0),
+      duration: uiDuration(context, 240),
+      curve: Curves.easeOutCubic,
+      onEnd: () {
+        if (mounted && _fadeFromBoot) {
+          setState(() => _fadeFromBoot = false);
+        }
+      },
+      builder: (_, value, c) => Opacity(opacity: value, child: c),
+      child: child,
+    );
+  }
+
   Widget _buildActiveView() {
     switch (_view) {
       case _AppView.boot:
         return BootView(
           reduceMotion: _ctrl.state.settings.reduceMotion,
+          ready: _initFuture,
           onComplete: () {
             if (!mounted) return;
             setState(() {
+              _fadeFromBoot = !_ctrl.state.settings.reduceMotion;
               _view = _ctrl.state.profileSet ? _AppView.lobby : _AppView.start;
             });
           },
         );
       case _AppView.start:
-        return StartView(
+        return _wrapBootEntry(StartView(
           reduceMotion: _ctrl.state.settings.reduceMotion,
           onStartSession: () async {
             _feedback.play(Sfx.levelUp, _ctrl.state.settings);
             await _ctrl.markProfileStarted();
             if (mounted) setState(() => _view = _AppView.lobby);
           },
-        );
+        ));
       case _AppView.lobby:
-        return LobbyView(
+        return _wrapBootEntry(LobbyView(
           controller: _ctrl,
           onOpenTest: _openTestCard,
           onDockAction: _handleDock,
-        );
+        ));
       case _AppView.test:
         final t = _activeTest!;
         final m = _activeMode!;
