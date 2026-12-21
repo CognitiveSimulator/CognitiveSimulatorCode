@@ -49,4 +49,5 @@ workflows:
         submit_to_testflight: true
         beta_groups:
           - Internal Testers
+          - test2
         submit_to_app_store: false
